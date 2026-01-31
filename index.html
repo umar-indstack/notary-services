@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Swift Notary | Notary Public Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root { --container: 1200px; --pad: 48px; --radius: 12px; --radius-lg: 16px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: #fafaf9; color: #1e1b4b; line-height: 1.65; overflow-x: hidden; width: 100%; }
+img { max-width: 100%; height: auto; display: block; }
+img[src=""], img:not([src]) { opacity: 0; }
+
+.container { max-width: var(--container); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.section-head { text-align: center; }
+.overline { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #f59e0b; margin-bottom: 12px; }
+
+header { background: #1e1b4b; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(30,27,75,0.25); }
+.header-inner { max-width: var(--container); margin: 0 auto; padding: 20px var(--pad); display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family:'Lora',serif; font-size:26px; font-weight:700; color:#fafaf9; }
+.nav { display:flex; gap:28px; list-style:none; }
+.nav a { color:rgba(250,250,249,0.9); text-decoration:none; font-weight:500; font-size:15px; transition:color .2s; }
+.nav a:hover { color:#f59e0b; }
+.btn { padding:14px 28px; background:#f59e0b; color:#1e1b4b; border:none; border-radius:10px; font-weight:700; font-size:15px; cursor:pointer; text-decoration:none; display:inline-block; transition:background .2s, transform .2s; }
+.btn:hover { background:#fbbf24; transform:translateY(-2px); }
+.menu-btn { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+.menu-btn span { width:24px; height:2px; background:#fafaf9; border-radius:1px; }
+
+.hero { padding:0; min-height:80vh; display:flex; align-items:center; position:relative; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background:linear-gradient(105deg,#1e1b4b 0%,#312e81 35%,rgba(79,70,229,0.85) 60%), url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1400&q=85') center/cover no-repeat; }
+.hero-inner { position: relative; z-index: 2; max-width: var(--container); margin: 0 auto; padding: 90px var(--pad) 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-family:'Lora',serif; font-size:clamp(38px,5vw,54px); font-weight:700; color:#fafaf9; margin-bottom:20px; line-height:1.2; }
+.hero p { font-size:19px; color:rgba(250,250,249,0.9); max-width:500px; margin-bottom:28px; line-height:1.75; }
+.hero .btns { display:flex; gap:16px; flex-wrap:wrap; }
+.hero .badge { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; background:rgba(245,158,11,0.2); border:2px solid rgba(245,158,11,0.5); border-radius:50px; font-size:14px; font-weight:700; color:#fbbf24; margin-top:24px; }
+.hero-img { border-radius:16px; overflow:hidden; box-shadow:0 24px 56px rgba(0,0,0,0.35); }
+.hero-img img { width:100%; height:340px; object-fit:cover; }
+
+.stats-notary { background:#f59e0b; color:#1e1b4b; padding:28px 32px; }
+.stats-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+.stats-notary .num { font-family:'Lora',serif; font-size:clamp(28px,3.5vw,38px); font-weight:700; margin-bottom:6px; }
+.stats-notary .lbl { font-size:14px; font-weight:600; opacity:.95; }
+
+.services-notary { padding:90px 32px; background:#fff; }
+.notary-inner { max-width:1200px; margin:0 auto; }
+.notary-inner h2 { font-family:'Lora',serif; font-size:clamp(34px,4vw,46px); font-weight:700; color:#1e1b4b; margin-bottom:14px; text-align:center; }
+.notary-inner .sub { text-align:center; color:#4c1d95; margin-bottom:48px; font-size:18px; }
+.notary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.notary-card { background:#fafaf9; border-radius:16px; padding:36px; border:2px solid #e9e7ed; text-align:center; transition:border-color .2s, box-shadow .2s; }
+.notary-card:hover { border-color:#f59e0b; box-shadow:0 12px 36px rgba(79,70,229,0.12); }
+.notary-card .icon { font-size:48px; margin-bottom:20px; }
+.notary-card h3 { font-size:20px; font-weight:700; color:#1e1b4b; margin-bottom:12px; }
+.notary-card p { font-size:15px; color:#4c1d95; line-height:1.65; }
+
+.documents-section { padding:90px 32px; background:linear-gradient(180deg,#f5f3ff 0%,#fafaf9 100%); }
+.doc-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.doc-inner h2 { font-family:'Lora',serif; font-size:clamp(32px,4vw,42px); font-weight:700; color:#1e1b4b; margin-bottom:16px; }
+.doc-inner .sub { color:#4c1d95; margin-bottom:28px; font-size:17px; }
+.doc-list { list-style:none; }
+.doc-list li { padding:14px 20px; background:#fff; border-radius:12px; margin-bottom:12px; border-left:4px solid #f59e0b; font-weight:500; color:#1e1b4b; display:flex; align-items:center; gap:12px; box-shadow:0 2px 12px rgba(30,27,75,0.06); }
+.doc-list li::before { content:'✓'; color:#f59e0b; font-weight:800; font-size:18px; }
+.doc-img { border-radius:16px; overflow:hidden; box-shadow:0 16px 48px rgba(79,70,229,0.15); }
+.doc-img img { width:100%; height:320px; object-fit:cover; }
+
+.how-it-works { padding: 80px 0; background: #fff; }
+.how-inner { max-width: 1000px; margin: 0 auto; padding: 0 var(--pad); text-align: center; }
+.how-inner h2 { font-family:'Lora',serif; font-size:clamp(34px,4vw,46px); font-weight:700; color:#1e1b4b; margin-bottom:14px; }
+.how-inner .sub { color:#4c1d95; margin-bottom:48px; font-size:18px; }
+.how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.how-step { background:#fafaf9; border-radius:16px; padding:36px; text-align:center; box-shadow:0 4px 24px rgba(30,27,75,0.06); border:2px solid #e9e7ed; transition:border-color .2s; }
+.how-step:hover { border-color:#f59e0b; }
+.how-step .num { width:56px; height:56px; background:#4f46e5; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 20px; }
+.how-step h3 { font-size:19px; font-weight:700; color:#1e1b4b; margin-bottom:10px; }
+.how-step p { font-size:15px; color:#4c1d95; line-height:1.6; }
+
+.bring-list { padding:80px 32px; background:#f5f3ff; }
+.bring-inner { max-width:760px; margin:0 auto; }
+.bring-inner h2 { font-family:'Lora',serif; font-size:clamp(32px,3.5vw,40px); font-weight:700; color:#1e1b4b; margin-bottom:14px; text-align:center; }
+.bring-inner .sub { text-align:center; color:#4c1d95; margin-bottom:36px; font-size:17px; }
+.bring-list ul { list-style:none; }
+.bring-list li { padding:18px 26px; background:#fff; border-radius:12px; margin-bottom:14px; border-left:4px solid #4f46e5; font-size:16px; color:#1e1b4b; font-weight:500; display:flex; align-items:center; gap:14px; box-shadow:0 2px 12px rgba(30,27,75,0.05); }
+.bring-list li::before { content:'✓'; color:#4f46e5; font-weight:800; font-size:18px; }
+
+.mobile-notary { padding:90px 32px; background:#fff; }
+.mobile-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.mobile-inner h2 { font-family:'Lora',serif; font-size:clamp(32px,4vw,42px); font-weight:700; color:#1e1b4b; margin-bottom:16px; }
+.mobile-inner p { font-size:16px; color:#4c1d95; line-height:1.7; margin-bottom:20px; }
+.mobile-inner .btn { margin-top:12px; }
+.mobile-img { border-radius:16px; overflow:hidden; box-shadow:0 16px 48px rgba(79,70,229,0.12); }
+.mobile-img img { width:100%; height:300px; object-fit:cover; }
+
+.test-notary { padding:80px 32px; background:#fafaf9; }
+.test-notary-inner { max-width:1100px; margin:0 auto; }
+.test-notary-inner h2 { font-family:'Lora',serif; font-size:clamp(32px,3.5vw,40px); font-weight:700; color:#1e1b4b; margin-bottom:40px; text-align:center; }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.test-notary-card { background:#fff; border-radius:16px; padding:32px; border:2px solid #e9e7ed; box-shadow:0 4px 20px rgba(30,27,75,0.05); }
+.test-notary-card blockquote { font-size:16px; font-style:italic; color:#4c1d95; line-height:1.7; margin-bottom:20px; }
+.test-notary-card .author { font-weight:700; color:#4f46e5; font-size:15px; }
+
+.locations { padding:90px 32px; background:#fff; border-top:2px solid #e9e7ed; }
+.loc-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.loc-inner h2 { font-family:'Lora',serif; font-size:clamp(32px,3.5vw,42px); font-weight:700; color:#1e1b4b; margin-bottom:18px; }
+.loc-inner p { font-size:16px; color:#4c1d95; margin-bottom:10px; line-height:1.6; font-weight:500; }
+.loc-inner .hours { margin-top:28px; padding:28px; background:#f5f3ff; border-radius:14px; border:2px solid #c4b5fd; }
+.loc-inner .hours h4 { font-size:17px; font-weight:700; color:#1e1b4b; margin-bottom:14px; }
+.loc-inner .hours p { margin:0 0 8px; font-size:15px; }
+.loc-img { border-radius:16px; overflow:hidden; box-shadow:0 16px 48px rgba(79,70,229,0.15); }
+.loc-img img { width:100%; height:320px; object-fit:cover; }
+
+.faq-notary { padding:80px 32px; background:#f5f3ff; }
+.faq-inner { max-width:800px; margin:0 auto; }
+.faq-inner h2 { font-family:'Lora',serif; font-size:clamp(32px,3.5vw,40px); font-weight:700; color:#1e1b4b; margin-bottom:14px; text-align:center; }
+.faq-inner .sub { text-align:center; color:#4c1d95; margin-bottom:40px; font-size:17px; }
+.faq-item { background:#fff; border-radius:12px; margin-bottom:16px; overflow:hidden; box-shadow:0 2px 12px rgba(30,27,75,0.06); border:1px solid #e9e7ed; }
+.faq-item h4 { padding:20px 24px; font-size:17px; font-weight:600; color:#1e1b4b; }
+.faq-item p { padding:0 24px 20px; font-size:15px; color:#4c1d95; line-height:1.65; }
+
+/* Book notarization section */
+.book-notary { padding: 80px 0; background: #fff; border-top: 2px solid #e9e7ed; }
+.book-notary-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.book-notary-content h2 { font-family: 'Lora', serif; font-size: clamp(32px, 4vw, 42px); font-weight: 700; color: #1e1b4b; margin-bottom: 20px; line-height: 1.2; }
+.book-notary-content .overline { margin-bottom: 12px; }
+.book-notary-content p { font-size: 17px; color: #4c1d95; line-height: 1.7; margin-bottom: 28px; }
+.book-options { list-style: none; }
+.book-options li { padding: 20px 24px; background: #f5f3ff; border-radius: var(--radius); margin-bottom: 14px; border-left: 4px solid #f59e0b; }
+.book-options .opt-title { font-weight: 700; color: #1e1b4b; font-size: 17px; display: block; margin-bottom: 6px; }
+.book-options .opt-desc { font-size: 15px; color: #4c1d95; line-height: 1.55; }
+
+.book-form-wrap { background: #f5f3ff; border-radius: var(--radius-lg); padding: 40px; border: 2px solid #c4b5fd; }
+.book-form-wrap h3 { font-family: 'Lora', serif; font-size: 24px; font-weight: 700; color: #1e1b4b; margin-bottom: 8px; }
+.book-form-wrap .form-sub { font-size: 15px; color: #4c1d95; margin-bottom: 24px; }
+.book-form { display: flex; flex-direction: column; gap: 16px; }
+.book-form label { font-size: 14px; font-weight: 600; color: #1e1b4b; display: block; margin-bottom: 4px; }
+.book-form input, .book-form select, .book-form textarea { width: 100%; padding: 14px 18px; border: 2px solid #e9e7ed; border-radius: 10px; font-size: 15px; font-family: inherit; background: #fff; transition: border-color 0.2s; }
+.book-form input:focus, .book-form select:focus, .book-form textarea:focus { outline: none; border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.2); }
+.book-form textarea { min-height: 90px; resize: vertical; }
+.book-form .btn { width: 100%; justify-content: center; padding: 16px; font-size: 16px; margin-top: 8px; }
+.book-form .success-msg { display: none; padding: 16px; background: #d1fae5; color: #065f46; border-radius: 10px; font-size: 15px; font-weight: 600; margin-top: 8px; }
+.book-form.submitted .success-msg { display: block; }
+.book-form.submitted .book-form-fields { display: none; }
+
+.cta-notary { padding: 80px var(--pad); text-align: center; background: linear-gradient(135deg, #1e1b4b, #4f46e5); color: #fff; }
+.cta-notary .cta-inner { max-width: 640px; margin: 0 auto; }
+.cta-notary .overline { color: #fbbf24; margin-bottom: 12px; }
+.cta-notary h2 { font-family: 'Lora', serif; font-size: clamp(34px, 4vw, 46px); font-weight: 700; margin-bottom: 16px; }
+.cta-notary p { font-size: 18px; opacity: .95; margin-bottom: 28px; line-height: 1.6; }
+.cta-notary .btn { background: #f59e0b; color: #1e1b4b; }
+.cta-notary .btn:hover { background: #fbbf24; }
+.cta-notary .contact-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; margin-top: 24px; font-size: 17px; font-weight: 600; }
+.cta-notary .contact-row a { color: #fbbf24; text-decoration: none; }
+.cta-notary .contact-row a:hover { text-decoration: underline; }
+
+footer { padding:56px 32px 32px; background:#0f0a1e; color:#fff; }
+.footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:48px; margin-bottom:44px; }
+.footer-inner h4 { font-size:12px; font-weight:700; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:.08em; margin-bottom:18px; }
+.footer-inner p, .footer-inner a { color:rgba(250,250,249,0.85); text-decoration:none; font-size:14px; display:block; margin-bottom:10px; transition:color .2s; }
+.footer-inner a:hover { color:#f59e0b; }
+.footer-bottom { text-align:center; padding-top:28px; border-top:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.5); font-size:13px; }
+
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-img { order: -1; max-width: 520px; margin: 0 auto; }
+  .hero-img img { height: 300px; }
+  .doc-inner { grid-template-columns: 1fr; }
+  .mobile-inner { grid-template-columns: 1fr; }
+  .mobile-img { order: -1; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .book-notary-inner { grid-template-columns: 1fr; }
+  .book-form-wrap { order: -1; }
+}
+@media (max-width:900px) { .notary-grid { grid-template-columns:1fr; } .how-steps { grid-template-columns:1fr; } .loc-inner { grid-template-columns:1fr; } .test-grid { grid-template-columns:1fr; } .footer-inner { grid-template-columns:1fr 1fr; } }
+@media (max-width: 768px) {
+  :root { --pad: 24px; }
+  .header-cta { display: none !important; }
+  .nav { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: #1e1b4b; flex-direction: column; padding: 80px 24px 24px; gap: 20px; transition: right 0.3s; z-index: 999; box-shadow: -4px 0 20px rgba(0,0,0,0.3); }
+  .nav.active { right: 0; }
+  .menu-btn { display: flex; }
+  .hero-inner { padding: 70px var(--pad) 60px; }
+  .hero-img img { height: 260px; }
+  .services-notary, .documents-section, .how-it-works, .bring-list, .mobile-notary, .test-notary, .locations, .faq-notary, .book-notary { padding: 60px 0; }
+  .notary-inner, .book-notary-inner { padding: 0 var(--pad); }
+  .stats-notary { padding: 24px 0; }
+  .stats-inner { padding: 0 var(--pad); grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; padding: 0 var(--pad); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">Swift Notary</div>
+    <ul class="nav" id="nav">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#documents">Documents</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn header-cta" href="#book">Book appointment</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <h1>Notarization made simple.</h1>
+      <p>Fast, reliable notary public services. Documents signed and sealed the same day. Walk-ins welcome — or we can come to you.</p>
+      <div class="btns">
+        <a class="btn" href="#book">Book an appointment</a>
+      </div>
+      <span class="badge">✓ Commissioned Notary Public ✓ Same-day service ✓ Mobile notary available</span>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=85" alt="Notary service">
+    </div>
+  </div>
+</section>
+
+<section class="stats-notary">
+  <div class="stats-inner">
+    <div><div class="num">15,000+</div><div class="lbl">Documents notarized</div></div>
+    <div><div class="num">Same day</div><div class="lbl">Turnaround</div></div>
+    <div><div class="num">7 days</div><div class="lbl">Office hours</div></div>
+    <div><div class="num">Mobile</div><div class="lbl">Notary available</div></div>
+  </div>
+</section>
+
+<section class="services-notary" id="services">
+  <div class="notary-inner">
+    <div class="section-head">
+      <p class="overline">Services</p>
+      <h2>Notary services we offer</h2>
+      <p class="sub">All standard notarizations and certifications for personal and business use</p>
+    </div>
+    <div class="notary-grid">
+      <div class="notary-card">
+        <div class="icon">📄</div>
+        <h3>Document notarization</h3>
+        <p>Affidavits, declarations, deeds, powers of attorney, and general documents. We witness signatures and verify identity.</p>
+      </div>
+      <div class="notary-card">
+        <div class="icon">✈️</div>
+        <h3>Travel & identity</h3>
+        <p>Passport copies, consent letters for minors travelling abroad, and documents for international use. Apostilles referred.</p>
+      </div>
+      <div class="notary-card">
+        <div class="icon">🏠</div>
+        <h3>Real estate & loans</h3>
+        <p>Mortgage signings, property deeds, and loan documents. We come to you for closings when needed. Flexible scheduling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="documents-section" id="documents">
+  <div class="doc-inner">
+    <div>
+      <h2>Documents we notarize</h2>
+      <p class="sub">Common document types — bring yours and we'll help</p>
+      <ul class="doc-list">
+        <li>Affidavits and statutory declarations</li>
+        <li>Powers of attorney (financial, medical)</li>
+        <li>Real estate deeds and mortgage documents</li>
+        <li>Loan signings and refinancing packages</li>
+        <li>Passport copies and travel consent letters</li>
+        <li>Adoption and custody documents</li>
+        <li>Business agreements and corporate resolutions</li>
+        <li>Living wills and advance directives</li>
+      </ul>
+    </div>
+    <div class="doc-img">
+      <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=85" alt="Documents">
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how">
+  <div class="how-inner">
+    <div class="section-head">
+      <p class="overline">Process</p>
+      <h2>How it works</h2>
+      <p class="sub">Three simple steps to get your documents notarized</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="num">1</div>
+        <h3>Book or walk in</h3>
+        <p>Schedule online or visit our office during business hours. Walk-ins accepted subject to availability.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">2</div>
+        <h3>Bring ID & documents</h3>
+        <p>Bring a valid government-issued ID and your unsigned documents. Do not sign before you come.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">3</div>
+        <h3>Sign in front of notary</h3>
+        <p>We verify your identity, witness your signature, and apply our seal. You leave with notarized documents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bring-list">
+  <div class="bring-inner">
+    <h2>What to bring</h2>
+    <p class="sub">Checklist for your appointment</p>
+    <ul>
+      <li>Valid government-issued photo ID (driver's licence, passport)</li>
+      <li>Your documents — unsigned. Sign only in front of the notary.</li>
+      <li>All signers must be present with their own ID.</li>
+      <li>Payment (we accept cash and card).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="mobile-notary">
+  <div class="mobile-inner">
+    <div>
+      <h2>Mobile notary service</h2>
+      <p>Can't make it to our office? We offer mobile notary services for real estate closings, signings at home or office, and other situations where you need a notary to come to you.</p>
+      <p>Same professional service, flexible location. Contact us for availability and fees.</p>
+      <a class="btn" href="#contact">Request mobile notary</a>
+    </div>
+    <div class="mobile-img">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=85" alt="Office and mobile service">
+    </div>
+  </div>
+</section>
+
+<section class="test-notary">
+  <div class="test-notary-inner">
+    <h2>What clients say</h2>
+    <div class="test-grid">
+      <div class="test-notary-card">
+        <blockquote>"Quick, professional, and friendly. I had my documents notarized in under 15 minutes. Will use again."</blockquote>
+        <p class="author">— Sunita M.</p>
+      </div>
+      <div class="test-notary-card">
+        <blockquote>"Came in for a real estate closing. They were flexible with timing and very thorough. Highly recommend."</blockquote>
+        <p class="author">— Jayesh T.</p>
+      </div>
+      <div class="test-notary-card">
+        <blockquote>"Used their mobile notary for a home signing. Punctual, clear, and everything was done correctly. Five stars."</blockquote>
+        <p class="author">— Meera L.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="locations" id="location">
+  <div class="loc-inner">
+    <div>
+      <h2>Our location</h2>
+      <p><strong>Swift Notary</strong></p>
+      <p>123 Main Street, Suite 100</p>
+      <p>City, State 12345</p>
+      <div class="hours">
+        <h4>Office hours</h4>
+        <p>Mon – Fri: 9:00 AM – 5:00 PM</p>
+        <p>Sat: 10:00 AM – 2:00 PM</p>
+        <p>Walk-ins welcome; appointments recommended for multiple documents.</p>
+      </div>
+      <a class="btn" href="tel:+919876543213" style="margin-top:24px;">Call: +91 98765 43213</a>
+    </div>
+    <div class="loc-img">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700&q=85" alt="Office">
+    </div>
+  </div>
+</section>
+
+<section class="faq-notary">
+  <div class="faq-inner">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Quick answers about notarization</p>
+    <div class="faq-item">
+      <h4>Do I need to sign in front of the notary?</h4>
+      <p>Yes. You must sign the document in the notary's presence. Do not sign before your appointment — we need to witness the signature.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What ID do I need?</h4>
+      <p>A valid government-issued photo ID: driver's licence, passport, or state ID. It must be current and not expired.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Can you notarize documents for use in another country?</h4>
+      <p>We notarize the document; for use abroad you may need an apostille or authentication. We can refer you to the right office for that step.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book-notary" id="book">
+  <div class="book-notary-inner">
+    <div class="book-notary-content">
+      <p class="overline">Book your notarization</p>
+      <h2>Choose how you’d like to come in</h2>
+      <p>Walk in during office hours, schedule a time that suits you, or request a mobile notary. We’ll confirm your appointment and tell you exactly what to bring.</p>
+      <ul class="book-options">
+        <li>
+          <span class="opt-title">Walk-in</span>
+          <span class="opt-desc">Mon–Fri 9–5, Sat 10–2. No appointment needed. Best for 1–2 documents.</span>
+        </li>
+        <li>
+          <span class="opt-title">Schedule an appointment</span>
+          <span class="opt-desc">Same-day or next-day slots. Recommended for multiple documents or busy times.</span>
+        </li>
+        <li>
+          <span class="opt-title">Mobile notary</span>
+          <span class="opt-desc">We come to you — home, office, or closing. Contact us for availability and fees.</span>
+        </li>
+      </ul>
+    </div>
+    <div class="book-form-wrap">
+      <h3>Request an appointment</h3>
+      <p class="form-sub">Tell us your name, preferred option, and when you need notarization. We’ll reply within a few hours.</p>
+      <form class="book-form" id="bookForm" onsubmit="return false;">
+        <div class="book-form-fields">
+          <label for="bname">Name</label>
+          <input type="text" id="bname" name="name" placeholder="Your name" required>
+          <label for="bphone">Phone</label>
+          <input type="tel" id="bphone" name="phone" placeholder="+91 98XXX XXXXX" required>
+          <label for="bemail">Email</label>
+          <input type="email" id="bemail" name="email" placeholder="you@email.com" required>
+          <label for="btype">I want to</label>
+          <select id="btype" name="type">
+            <option value="">Select one</option>
+            <option value="walkin">Walk in (no appointment)</option>
+            <option value="appointment">Schedule an appointment</option>
+            <option value="mobile">Request mobile notary</option>
+          </select>
+          <label for="bwhen">Preferred date / time (or ASAP)</label>
+          <input type="text" id="bwhen" name="when" placeholder="e.g. Tomorrow 2pm or ASAP">
+          <label for="bmsg">Documents or notes (optional)</label>
+          <textarea id="bmsg" name="message" placeholder="e.g. 3 documents, real estate closing"></textarea>
+          <button type="submit" class="btn">Request appointment</button>
+        </div>
+        <p class="success-msg" aria-live="polite">Thanks! We’ll contact you shortly to confirm your appointment.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="cta-notary" id="contact">
+  <div class="cta-inner">
+    <p class="overline">Contact</p>
+    <h2>Prefer to call or email?</h2>
+    <p>Reach us directly. We’ll get you on the schedule or answer any questions about notarization.</p>
+    <a class="btn" href="tel:+919876543213">Call +91 98765 43213</a>
+    <div class="contact-row">
+      <a href="tel:+919876543213">+91 98765 43213</a>
+      <a href="mailto:info@swiftnotary.in">info@swiftnotary.in</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Swift Notary</h4>
+      <p>Notary public services. Document notarization, travel documents, real estate. Mobile notary available.</p>
+      <p style="margin-top:12px;">123 Brigade Road, Bangalore 560001, Karnataka, India</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="#services">Notary Services</a>
+      <a href="#documents">Documents</a>
+      <a href="#how">How It Works</a>
+      <a href="#location">Location</a>
+      <a href="#book">Book appointment</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="tel:+919876543213">+91 98765 43213</a>
+      <a href="mailto:info@swiftnotary.in">info@swiftnotary.in</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 Swift Notary. All rights reserved.</p></div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', function(){ document.getElementById('nav').classList.toggle('active'); });
+document.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('nav').classList.remove('active'); }); });
+document.getElementById('bookForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var form = this;
+  var name = (form.querySelector('[name="name"]') || {}).value || '';
+  var phone = (form.querySelector('[name="phone"]') || {}).value || '';
+  var email = (form.querySelector('[name="email"]') || {}).value || '';
+  var type = (form.querySelector('[name="type"]') || {}).value || '';
+  var when = (form.querySelector('[name="when"]') || {}).value || '';
+  var msg = (form.querySelector('[name="message"]') || {}).value || '';
+  var subj = encodeURIComponent('Notarization appointment request – ' + (type || 'General'));
+  var body = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nType: ' + type + '\nPreferred: ' + when + '\n\nNotes:\n' + msg);
+  form.classList.add('submitted');
+  setTimeout(function(){ window.location.href = 'mailto:info@swiftnotary.in?subject=' + subj + '&body=' + body; }, 100);
+});
+</script>
+</body>
+</html>
